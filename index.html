@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人作品集 · 张双煜</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Georgia', 'PingFang SC', 'Microsoft YaHei', serif;
+            background: #fcf8f5;
+            color: #1e2a3a;
+            padding: 2rem 1.2rem;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2.5rem 1.8rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+        }
+
+        @media (min-width: 768px) {
+            body { padding: 3rem 2.5rem; }
+            .container { padding: 3.5rem 3.2rem; }
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-bottom: 3px solid #b8a0d0;
+            padding-bottom: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (min-width: 600px) {
+            .header { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+        }
+
+        .header-left h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #1e2a3a;
+        }
+
+        .header-left .subtitle {
+            font-size: 1.1rem;
+            color: #6b5f55;
+            background: #f5f0ec;
+            display: inline-block;
+            padding: 0.2rem 1.4rem;
+            border-radius: 30px;
+            margin-top: 0.3rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header-right {
+            text-align: right;
+            font-size: 0.95rem;
+            color: #4d4239;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header-right i { width: 1.6rem; color: #b8a0d0; }
+        .header-right a { color: #2d3f54; text-decoration: none; border-bottom: 1px dotted transparent; transition: 0.15s; }
+        .header-right a:hover { border-bottom-color: #b8a0d0; }
+
+        .about-section {
+            background: #f0f8f5;
+            padding: 1.6rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 2.5rem;
+            border-left: 6px solid #7bc8b0;
+        }
+
+        .about-section p { font-size: 1.05rem; color: #3d3a36; }
+        .about-section strong { color: #1e2a3a; }
+
+        .btn-group {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-group a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: 0.15s;
+        }
+
+        .btn-primary { background: #b8a0d0; color: #fff; }
+        .btn-primary:hover { background: #a888c0; transform: translateY(-2px); }
+
+        .btn-secondary { background: #e8e0ec; color: #1e2a3a; }
+        .btn-secondary:hover { background: #dcd0e4; transform: translateY(-2px); }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin: 2.8rem 0 1.2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: #1e2a3a;
+            border-bottom: 2px solid #f0e6e8;
+            padding-bottom: 0.6rem;
+        }
+
+        .section-title i { font-size: 1.5rem; width: 2.2rem; }
+
+        .section-title.purple i { color: #b8a0d0; }
+        .section-title.mint i { color: #7bc8b0; }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.8rem;
+        }
+
+        @media (min-width: 600px) {
+            .work-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .card {
+            background: #fcfaf9;
+            border-radius: 20px;
+            padding: 1.5rem 1.5rem 1.8rem;
+            border: 1px solid #f0e6e8;
+            transition: 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.08);
+            border-color: #dccad0;
+            background: #ffffff;
+        }
+
+        .card-media {
+            border-radius: 14px;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-media img { width: 100%; height: 100%; object-fit: cover; }
+
+        .card h3 { font-size: 1.2rem; font-weight: 700; color: #1e2a3a; margin-bottom: 0.2rem; }
+
+        .card .type-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #5a4d5a;
+            padding: 0.1rem 0.9rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .card p { color: #3d3a36; font-size: 0.95rem; flex: 1; }
+
+        .card .card-footer {
+            margin-top: 0.9rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .card .card-footer a {
+            font-size: 0.9rem;
+            color: #2d3f54;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .card .card-footer a:hover { border-bottom-color: #b8a0d0; }
+
+        .purple .card-media { background: #f0eaf5; color: #b8a0d0; }
+        .purple .card { border-color: #e8ddf0; }
+        .purple .card:hover { border-color: #b8a0d0; }
+        .purple .type-tag { background: #f0eaf5; color: #8a70aa; }
+
+        .mint .card-media { background: #e0f0ea; color: #7bc8b0; }
+        .mint .card { border-color: #d0e8e0; }
+        .mint .card:hover { border-color: #7bc8b0; }
+        .mint .type-tag { background: #e0f0ea; color: #4a9a88; }
+
+        .video-card .card-media { height: 200px; }
+        .video-card .card-media i { font-size: 3.4rem; }
+
+        .poster-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .poster-group { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .poster-group .mini-poster {
+            border-radius: 14px;
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            border: 1px solid #f0e6e8;
+            transition: 0.15s;
+            overflow: hidden;
+        }
+
+        .poster-group .mini-poster:hover {
+            transform: scale(1.02);
+        }
+
+        .poster-group .mini-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .footer {
+            margin-top: 3.5rem;
+            padding-top: 1.8rem;
+            border-top: 2px solid #f0e6e8;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.92rem;
+            color: #6b5f55;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer a { color: #2d3f54; text-decoration: none; border-bottom: 1px dotted transparent; }
+        .footer a:hover { border-bottom-color: #b8a0d0; }
+
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 2rem; }
+            .poster-group .mini-poster { height: 100px; }
+        }
+
+        /* 查看大图按钮样式 */
+        .img-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        .img-wrapper img {
+            width: 100%;
+            display: block;
+        }
+        .img-wrapper .view-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .img-wrapper .view-btn:hover {
+            background: rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== 头部 ===== -->
+    <header class="header">
+        <div class="header-left">
+            <h1>📰 张双煜</h1>
+            <div class="subtitle">西北民族大学 新闻传播学院 新闻学 · 2025届</div>
+        </div>
+        <div class="header-right">
+            <div><i class="fas fa-envelope"></i> 1062017763@qq.com</div>
+            <div><i class="fas fa-phone-alt"></i> +86 18804435916</div>
+            <div><i class="fab fa-weixin"></i> 微信号: ZSY_320v9</div>
+        </div>
+    </header>
+
+    <!-- ===== 关于我 ===== -->
+    <div class="about-section">
+        <p>
+            <strong>👋 您好！我是张双煜</strong>，毕业于西北民族大学新闻传播学院 新闻学专业。
+            热爱深度报道、视觉叙事和内容策划。具备扎实的新闻采拍、文案撰写、内容策划、媒体运营能力和高效的信息处理能力，始终以高度的责任感和敬业态度对待每一项任务，注重细节并追求卓越。下面是我的作品集，
+            包含两份新闻专题杂志、策划案、视频和海报设计等。
+        </p>
+        <div class="btn-group">
+            <a href="images/jianli.pdf" target="_blank" class="btn-primary">
+                <i class="fas fa-file-alt"></i> 查看我的简历
+            </a>
+            <a href="images/jianli.pdf" download class="btn-secondary">
+                <i class="fas fa-download"></i> 下载简历
+            </a>
+        </div>
+    </div>
+
+    <!-- ===== 校级新媒体中心 · 新浪部 ===== -->
+    <div style="margin-top: 2.5rem; padding-top: 1.8rem; border-top: 3px solid #f0e6e8;">
+        <h3 style="font-size: 1.3rem; color: #1e2a3a; display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem;">
+            <i class="fab fa-weibo" style="color: #ff8200;"></i>
+            校级新媒体中心 · 新浪部
+            <span style="font-size: 0.75rem; background: #f0eaf5; color: #8a70aa; padding: 0.1rem 1rem; border-radius: 30px; font-weight: normal;">2021-2023</span>
+        </h3>
+
+        <div style="background: #f8f4fa; border-radius: 16px; padding: 1rem 1.5rem; margin-bottom: 1.5rem; border-left: 4px solid #ff8200;">
+            <p style="font-size: 0.95rem; color: #3d3a36; line-height: 1.8;">
+                在校级新媒体中心新浪部任职期间，负责日常账号管理与运营工作。
+                参与策划并执行了 <strong>西北民大第七届微博之夜</strong>、
+                <strong>「白虎山下唠唠嗑」</strong> 栏目、
+                以及 <strong>两届绿植领养活动</strong> 的宣发统筹工作。
+            </p>
+        </div>
+
+        <!-- 微博之夜 -->
+        <h4 style="font-size: 1.0rem; color: #1e2a3a; margin: 0 0 0.8rem 0; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-star" style="color: #ff8200; font-size: 0.9rem;"></i>
+            微博之夜 · 第七届
+            <span style="font-size: 0.65rem; background: #f0eaf5; color: #8a70aa; padding: 0.1rem 0.8rem; border-radius: 30px; font-weight: normal;">2021.12</span>
+        </h4>
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; max-width: 100%; margin-bottom: 0.8rem;">
+            <div style="background: #fcf8f5; border-radius: 14px; padding: 0.6rem 0.4rem; text-align: center; border: 1px solid #e8ddf0;">
+                <div style="font-size: 1.5rem; font-weight: 700; color: #ff8200;">3491.8w</div>
+                <div style="font-size: 0.6rem; color: #7a6a7a;">总阅读量</div>
+            </div>
+            <div style="background: #fcf8f5; border-radius: 14px; padding: 0.6rem 0.4rem; text-align: center; border: 1px solid #e8ddf0;">
+                <div style="font-size: 1.5rem; font-weight: 700; color: #ff8200;">6.6w</div>
+                <div style="font-size: 0.6rem; color: #7a6a7a;">互动量（转赞评）</div>
+            </div>
+            <div style="background: #fcf8f5; border-radius: 14px; padding: 0.6rem 0.4rem; text-align: center; border: 1px solid #e8ddf0;">
+                <div style="font-size: 1.3rem; font-weight: 700; color: #b8a0d0;">1024.4w</div>
+                <div style="font-size: 0.6rem; color: #7a6a7a;">抗疫日记话题阅读</div>
+            </div>
+            <div style="background: #fcf8f5; border-radius: 14px; padding: 0.6rem 0.4rem; text-align: center; border: 2px solid #ff8200; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div style="font-size: 0.9rem; font-weight: 700; color: #ff8200;">🏆 最具影响力官微</div>
+                <div style="font-size: 0.6rem; color: #7a6a7a;">2021年度荣誉</div>
+            </div>
+        </div>
+
+        <!-- 微博之夜4张截图 + 查看大图 -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; max-width: 100%; margin-bottom: 1.5rem;">
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/wb1.jpg" style="width:100%; height:180px; object-fit:cover; display:block;" />
+                    <a href="images/wb1.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">最具影响力官微 · 3491.8w</p>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/wb2.jpg" style="width:100%; height:180px; object-fit:cover; display:block;" />
+                    <a href="images/wb2.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">抗疫日记 · 1024.4w</p>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/wb3.jpg" style="width:100%; height:180px; object-fit:cover; display:block;" />
+                    <a href="images/wb3.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">微博之夜 · 现场</p>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/wb4.jpg" style="width:100%; height:180px; object-fit:cover; display:block;" />
+                    <a href="images/wb4.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">新媒体峰会 · 现场</p>
+            </div>
+        </div>
+
+        <!-- 白虎山下唠唠嗑 -->
+        <h4 style="font-size: 1.0rem; color: #1e2a3a; margin: 1.5rem 0 0.8rem 0; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-comments" style="color: #b8a0d0; font-size: 0.9rem;"></i>
+            「白虎山下唠唠嗑」· 第四期
+            <span style="font-size: 0.65rem; background: #f0eaf5; color: #8a70aa; padding: 0.1rem 0.8rem; border-radius: 30px; font-weight: normal;">2022.03</span>
+        </h4>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; max-width: 100%; margin-bottom: 0.8rem;">
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/bh1.jpg" style="width:100%; height:200px; object-fit:cover; display:block;" />
+                    <a href="images/bh1.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">直播预告 · 雷锋精神</p>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/bh2.jpg" style="width:100%; height:200px; object-fit:cover; display:block;" />
+                    <a href="images/bh2.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">嘉宾阵容 · 朱奕 陈星如</p>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/bh3.jpg" style="width:100%; height:200px; object-fit:cover; display:block;" />
+                    <a href="images/bh3.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">直播现场 · 互动对话</p>
+            </div>
+        </div>
+
+        <div style="background: #f8f4fa; border-radius: 12px; padding: 0.8rem 1.2rem; margin-bottom: 1.5rem; border-left: 4px solid #b8a0d0;">
+            <p style="font-size:0.85rem; color:#3d3a36; line-height: 1.8; margin:0;">
+                <strong>「白虎山下唠唠嗑」</strong> 是校级新媒体中心推出的校园直播栏目。
+                我参与了 <strong>第四期“学雷锋精神，树校园新风”</strong> 的策划与执行，
+                邀请校园嘉宾进行主题对话，引导线上互动。
+                <span style="display:inline-block; margin-top:0.3rem; font-size:0.75rem; color:#7a6a7a;">
+                    🎙️ 直播策划 ｜ 📝 主题策划 ｜ 💬 互动引导
+                </span>
+            </p>
+        </div>
+
+        <!-- 绿植领养 -->
+        <h4 style="font-size: 1.0rem; color: #1e2a3a; margin: 1.5rem 0 0.8rem 0; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-seedling" style="color: #4a9a88; font-size: 0.9rem;"></i>
+            绿植领养 · 第十三届
+            <span style="font-size: 0.65rem; background: #e0f0ea; color: #4a9a88; padding: 0.1rem 0.8rem; border-radius: 30px; font-weight: normal;">2023.05</span>
+        </h4>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 100%; margin-bottom: 0.5rem;">
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/lv1.jpg" style="width:100%; height:240px; object-fit:cover; display:block;" />
+                    <a href="images/lv1.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">绿植领养 · 线下活动现场</p>
+            </div>
+            <div style="background: #f8f4fa; border-radius: 12px; padding: 1rem 1.2rem; border: 1px solid #e8ddf0; display: flex; flex-direction: column; justify-content: center;">
+                <div style="font-size:0.8rem; color:#3d3a36; line-height: 1.8;">
+                    <strong>「绿植领养」</strong> 是由微博校园发起的大型公益环保活动。
+                    我参与策划并执行了 <strong>第十三届绿植领养</strong> 的宣发统筹工作，
+                    通过线上线下联动，成功提升活动参与度。
+                </div>
+                <div style="margin-top: 0.5rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                    <span style="background: #f0eaf5; color: #8a70aa; font-size:0.6rem; padding:0.1rem 0.6rem; border-radius:20px;">🌱 线下领养</span>
+                    <span style="background: #f0eaf5; color: #8a70aa; font-size:0.6rem; padding:0.1rem 0.6rem; border-radius:20px;">📱 微博互动</span>
+                    <span style="background: #f0eaf5; color: #8a70aa; font-size:0.6rem; padding:0.1rem 0.6rem; border-radius:20px;">♻️ 环保公益</span>
+                </div>
+            </div>
+        </div>
+
+        <p style="font-size:0.8rem; color:#7a6a7a; margin-top:0.6rem; text-align:center; font-style:italic;">
+            📌 微博之夜 · 白虎山下唠唠嗑 · 绿植领养 截图凭证
+        </p>
+    </div>
+
+    <!-- ===== 院级闻鸣志团队 · 视频部 ===== -->
+    <div style="margin-top: 2.5rem; padding-top: 1.8rem; border-top: 3px solid #f0e6e8;">
+        <h3 style="font-size: 1.3rem; color: #1e2a3a; display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem;">
+            <i class="fab fa-weixin" style="color: #07c160;"></i>
+            院级闻鸣志团队 · 视频部
+            <span style="font-size: 0.75rem; background: #f0eaf5; color: #8a70aa; padding: 0.1rem 1rem; border-radius: 30px; font-weight: normal;">2023-2024</span>
+        </h3>
+
+        <div style="background: #f8f4fa; border-radius: 16px; padding: 1rem 1.5rem; margin-bottom: 1.2rem; border-left: 4px solid #07c160;">
+            <p style="font-size: 0.95rem; color: #3d3a36; line-height: 1.8;">
+                在院级「闻鸣志」团队担任视频组组长期间，参与公众号与视频号的
+                <strong>选题策划、采写拍摄及内容发布</strong> 等全流程工作。
+                累计参与策划、制作并发布文章与视频专题作品 <strong>十余条</strong>，
+                其中多篇专题阅读量突破 <strong>1500+</strong>。
+            </p>
+        </div>
+
+        <!-- 公众号运营 -->
+        <h4 style="font-size: 1.0rem; color: #1e2a3a; margin: 1.2rem 0 0.8rem 0; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-newspaper" style="color: #07c160; font-size: 0.9rem;"></i>
+            公众号运营
+            <span style="font-size: 0.65rem; background: #e0f0ea; color: #4a9a88; padding: 0.1rem 0.8rem; border-radius: 30px; font-weight: normal;">图文内容</span>
+        </h4>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; max-width: 100%;">
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/wmz1.jpg" style="width:100%; height:200px; object-fit:cover; display:block;" />
+                    <a href="images/wmz1.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">5.20特辑 · 阅读2024</p>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/wmz2.jpg" style="width:100%; height:200px; object-fit:cover; display:block;" />
+                    <a href="images/wmz2.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">学院奖 · 阅读1869</p>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/wmz3.jpg" style="width:100%; height:200px; object-fit:cover; display:block;" />
+                    <a href="images/wmz3.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">教师节特辑 · 阅读608/509</p>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/wmz4.jpg" style="width:100%; height:200px; object-fit:cover; display:block;" />
+                    <a href="images/wmz4.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">毕设开题 · 阅读1574</p>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e8ddf0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/wmz5.jpg" style="width:100%; height:200px; object-fit:cover; display:block;" />
+                    <a href="images/wmz5.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <p style="font-size:0.6rem; padding:0.3rem 0.5rem; color:#5a4d5a; background:#f8f4fa; text-align:center;">5.12特辑 · 阅读1352</p>
+            </div>
+        </div>
+
+        <!-- 视频号运营 -->
+        <h4 style="font-size: 1.0rem; color: #1e2a3a; margin: 1.8rem 0 0.8rem 0; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-chart-line" style="color: #ff8200; font-size: 0.9rem;"></i>
+            视频号运营 · 数据对比
+            <span style="font-size: 0.65rem; background: #f0eaf5; color: #8a70aa; padding: 0.1rem 0.8rem; border-radius: 30px; font-weight: normal;">成长趋势</span>
+        </h4>
+
+        <!-- 上面两张图 -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 100%; margin-bottom: 1rem;">
+            <div style="border-radius: 14px; overflow: hidden; border: 1px solid #e8ddf0; background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/v1.jpg" style="width:100%; height:auto; object-fit:contain; display:block; background:#faf8f5;" />
+                    <a href="images/v1.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <div style="padding: 0.3rem; background: #f8f4fa; text-align: center; font-size:0.7rem; color:#7a6a7a;">早期 · 点赞 1</div>
+            </div>
+            <div style="border-radius: 14px; overflow: hidden; border: 1px solid #ffccaa; background:#faf8f5;">
+                <div class="img-wrapper">
+                    <img src="images/v2.jpg" style="width:100%; height:auto; object-fit:contain; display:block; background:#faf8f5;" />
+                    <a href="images/v2.jpg" target="_blank" class="view-btn"><i class="fas fa-search-plus"></i> 查看大图</a>
+                </div>
+                <div style="padding: 0.3rem; background: #fcf8f5; text-align: center; font-size:0.7rem; color:#ff8200;">后期 · 点赞 134 ｜ 浏览 293</div>
+            </div>
+        </div>
+
+        <!-- 下面三个解读卡片（文字缩小居中） -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; max-width: 100%;">
+            <div style="background: #f8f4fa; border-radius: 12px; padding: 0.6rem 0.8rem; text-align: center; border-left: 4px solid #b8a0d0;">
+                <div style="font-size:0.75rem; color:#5a4d5a; font-weight:500;">点赞增长</div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 0.2rem; margin-top:0.1rem;">
+                    <span style="font-size:1.4rem; font-weight:700; color:#b8a0d0;">1</span>
+                    <span style="color:#7a6a7a; font-size:1rem;">→</span>
+                    <span style="font-size:1.8rem; font-weight:700; color:#ff8200;">134</span>
+                </div>
+            </div>
+            <div style="background: #f0f8f5; border-radius: 12px; padding: 0.6rem 0.8rem; text-align: center; border-left: 4px solid #07c160;">
+                <div style="font-size:0.75rem; color:#5a4d5a; font-weight:500;">浏览/播放量</div>
+                <div style="font-size:2rem; font-weight:700; color:#07c160; margin-top:0.1rem;">293</div>
+            </div>
+            <div style="background: #fcf8f5; border-radius: 12px; padding: 0.6rem 0.8rem; text-align: center; border-left: 4px solid #ff8200;">
+                <div style="font-size:0.85rem; font-weight:600; color:#ff8200;">📈 超百倍增长</div>
+                <div style="font-size:0.7rem; color:#7a6a7a; margin-top:0.1rem;">运营效果显著提升</div>
+            </div>
+        </div>
+
+        <p style="font-size:0.8rem; color:#7a6a7a; margin-top:0.8rem; text-align:center; font-style:italic;">
+            📌 微信公众号及视频号运营相关截图凭证
+        </p>
+    </div>
+
+    <!-- ===== 毕设杂志 ===== -->
+    <h2 class="section-title purple"><i class="fas fa-book-open"></i> 毕设杂志</h2>
+    <div class="work-grid purple">
+        <div class="card">
+            <div class="card-media" style="height:220px;">
+                <img src="images/magazine1.jpg" alt="杂志1封面" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+            <span class="type-tag">毕业设计</span>
+            <h3>《枯草济民千金方》</h3>
+            <p>从选题策划到采访、撰稿、排版设计全程参与的实体杂志，共44页，聚焦豫南药乡"小产业"撬动"大振兴"的产业密码。</p>
+            <div class="card-footer">
+                <a href="images/zazhi1.pdf" target="_blank"><i class="fas fa-eye"></i> 在线预览</a>
+                <a href="images/zazhi1.pdf" download><i class="fas fa-download"></i> 下载PDF</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-media" style="height:220px;">
+                <img src="images/magazine2.jpg" alt="杂志2封面" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+            <span class="type-tag">毕业设计</span>
+            <h3>《黄土高原上的绿飘带》</h3>
+            <p>从选题策划到采访、撰稿、排版设计全程参与的实体杂志，共38页，聚焦"陇上塞罕坝"、"陇上名山"的生态建设发展变化。</p>
+            <div class="card-footer">
+                <a href="images/zazhi2.pdf" target="_blank"><i class="fas fa-eye"></i> 在线预览</a>
+                <a href="images/zazhi2.pdf" download><i class="fas fa-download"></i> 下载PDF</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 策划方案 ===== -->
+    <h2 class="section-title mint"><i class="fas fa-pen-fancy"></i> 策划方案</h2>
+    <div class="mint" style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 100%;">
+        <div class="card" style="padding: 1.8rem 2rem; border-left: 6px solid #7bc8b0;">
+            <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+                <span class="type-tag" style="margin-bottom: 0; font-size: 0.85rem;">📄 策划书</span>
+                <h3 style="margin-bottom: 0; font-size: 1.15rem; flex: 1;">《BEAR健康派》拜尔中国拜尔健康新势力创意策划书</h3>
+            </div>
+            <p style="margin-top: 0.5rem; color: #4d4239; font-size: 0.95rem;">完整策划方案，包含项目背景、项目调研、项目策划、项目执行、项目评估等，共43页。</p>
+            <div class="card-footer" style="margin-top: 0.8rem;">
+                <a href="images/chengshi.pdf" download><i class="fas fa-download"></i> 下载PDF</a>
+                <a href="images/chengshi.pdf" target="_blank"><i class="fas fa-eye"></i> 在线预览</a>
+            </div>
+        </div>
+
+        <div class="card" style="padding: 1.8rem 2rem; border-left: 6px solid #7bc8b0;">
+            <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+                <span class="type-tag" style="margin-bottom: 0; font-size: 0.85rem;">📄 策划书</span>
+                <h3 style="margin-bottom: 0; font-size: 1.15rem; flex: 1;">《青春"养"溢主题周》娃哈哈营养快线高校线下营销活动创意策划书</h3>
+            </div>
+            <p style="margin-top: 0.5rem; color: #4d4239; font-size: 0.95rem;">完整策划方案，包含广告目标、创意提案、媒介推广排期与预算、预期效果等，共47页。</p>
+            <div class="card-footer" style="margin-top: 0.8rem;">
+                <a href="images/feiyi.pdf" download><i class="fas fa-download"></i> 下载PDF</a>
+                <a href="images/feiyi.pdf" target="_blank"><i class="fas fa-eye"></i> 在线预览</a>
+            </div>
+        </div>
+
+        <div class="card" style="padding: 1.8rem 2rem; border-left: 6px solid #7bc8b0;">
+            <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+                <span class="type-tag" style="margin-bottom: 0; font-size: 0.85rem;">📋 策划案</span>
+                <h3 style="margin-bottom: 0; font-size: 1.15rem; flex: 1;">《青春"养"溢主题周》娃哈哈营养快线高校线下营销活动策划案</h3>
+            </div>
+            <p style="margin-top: 0.5rem; color: #4d4239; font-size: 0.95rem;">详细介绍项目概况、市场分析、广告战略思想、广告表现策略、广告媒介策略、以及具体的执行计划和广告效果评估等，共38页。</p>
+            <div class="card-footer" style="margin-top: 0.8rem;">
+                <a href="images/xiangcun.pdf" download><i class="fas fa-download"></i> 下载PDF</a>
+                <a href="images/xiangcun.pdf" target="_blank"><i class="fas fa-eye"></i> 在线预览</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 视频报道 ===== -->
+    <h2 class="section-title purple"><i class="fas fa-video"></i> 视频报道</h2>
+    <div class="work-grid purple">
+        <div class="card" style="padding: 1.8rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 0.6rem;">
+                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
+                    <span class="type-tag" style="margin-bottom: 0; font-size: 0.7rem;">视频报道</span>
+                    <h3 style="margin-bottom: 0; font-size: 1.15rem;">《枯草济民"千金方"》</h3>
+                </div>
+            </div>
+            <p>毕设视频报道作品，记录豫南药乡的产业密码。</p>
+            <div class="card-footer" style="margin-top: 0.6rem;">
+                <a href="https://www.bilibili.com/video/BV1ns3v6AERt/" target="_blank" style="font-size:0.9rem; padding:0.4rem 1.5rem; background:#f0eaf5; border-radius:40px; display:inline-flex; align-items:center; gap:0.5rem; color:#1e2a3a; text-decoration:none; font-weight:500; border:1px solid #e8ddf0;">
+                    <i class="fab fa-youtube" style="font-size:1rem;"></i> 观看
+                </a>
+            </div>
+        </div>
+
+        <div class="card" style="padding: 1.8rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 0.6rem;">
+                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
+                    <span class="type-tag" style="margin-bottom: 0; font-size: 0.7rem;">视频报道</span>
+                    <h3 style="margin-bottom: 0; font-size: 1.15rem;">《国防教育先锋队——退伍特辑》</h3>
+                </div>
+            </div>
+            <p>如果青春是多彩的，那么他们青春最浓厚的一笔，一定是军装的颜色。</p>
+            <div class="card-footer" style="margin-top: 0.6rem;">
+                <a href="https://www.bilibili.com/video/BV1ST3v6yEWn/" target="_blank" style="font-size:0.9rem; padding:0.4rem 1.5rem; background:#f0eaf5; border-radius:40px; display:inline-flex; align-items:center; gap:0.5rem; color:#1e2a3a; text-decoration:none; font-weight:500; border:1px solid #e8ddf0;">
+                    <i class="fab fa-youtube" style="font-size:1rem;"></i> 观看
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 海报设计 ===== -->
+    <h2 class="section-title poster"><i class="fas fa-images"></i> 海报设计</h2>
+    <div class="card poster" style="padding: 1.5rem; background: #fcfaf9;">
+        <span class="type-tag">视觉设计 · Photoshop</span>
+        <h3>「城市切片」系列海报</h3>
+        <p style="margin-bottom: 1.2rem;">一组共三张城市主题海报，用于作品展览及社交媒体传播。</p>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 1.2rem;">
+            <div style="border-radius: 16px; overflow: hidden; background: #f0eaf5; border: 1px solid #e8ddf0; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                <img src="images/haibao1.jpg" style="width:100%; height:280px; object-fit:contain; background:#f5f0ec; display:block;" />
+                <p style="font-size:0.8rem; padding:0.4rem; color:#5a4d5a; text-align:center; background:#f8f4fa; margin:0;">海报 01 · 城市记忆</p>
+            </div>
+            <div style="border-radius: 16px; overflow: hidden; background: #f0eaf5; border: 1px solid #e8ddf0; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                <img src="images/haibao2.jpg" style="width:100%; height:280px; object-fit:contain; background:#f5f0ec; display:block;" />
+                <p style="font-size:0.8rem; padding:0.4rem; color:#5a4d5a; text-align:center; background:#f8f4fa; margin:0;">海报 02 · 城市脉动</p>
+            </div>
+            <div style="border-radius: 16px; overflow: hidden; background: #f0eaf5; border: 1px solid #e8ddf0; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                <img src="images/haibao3.jpg" style="width:100%; height:280px; object-fit:contain; background:#f5f0ec; display:block;" />
+                <p style="font-size:0.8rem; padding:0.4rem; color:#5a4d5a; text-align:center; background:#f8f4fa; margin:0;">海报 03 · 城市呼吸</p>
+            </div>
+        </div>
+        <div class="card-footer" style="margin-top: 0.5rem;">
+            <a href="#"><i class="fas fa-expand"></i> 查看全部</a>
+            <a href="images/haibao1.jpg" target="_blank"><i class="fas fa-eye"></i> 在线预览</a>
+        </div>
+    </div>
+
+    <!-- ===== 底部 ===== -->
+    <div class="footer">
+        <span>© 2026 张双煜 · 新闻学专业作品集</span>
+        <span>
+            <i class="fas fa-envelope" style="margin-right: 0.2rem;"></i>
+            <a href="mailto:1062017763@qq.com">1062017763@qq.com</a>
+        </span>
+    </div>
+
+</div>
+
+</body>
+</html>
